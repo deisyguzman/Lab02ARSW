@@ -54,7 +54,7 @@ co.eci.snake
 
 # Actividades del laboratorio
 
-## Parte I — (Calentamiento) `wait/notify` en un programa multi-hilo
+## Parte I — (Calentamiento) `wait/notify` en un programa multi-hilo ✅ **COMPLETADO**
 
 1. Toma el programa [**PrimeFinder**](https://github.com/ARSW-ECI/wait-notify-excercise).
 2. Modifícalo para que **cada _t_ milisegundos**:
@@ -65,6 +65,41 @@ co.eci.snake
 4. Entrega en el reporte de laboratorio **las observaciones y/o comentarios** explicando tu diseño de sincronización (qué lock, qué condición, cómo evitas _lost wakeups_).
 
 > Objetivo didáctico: practicar suspensión/continuación **sin** espera activa y consolidar el modelo de monitores en Java.
+
+### ✅ Implementación Parte I
+
+La implementación completa se encuentra en:
+- **Código fuente**: `src/main/java/co/eci/primefinder/`
+  - `PrimeFinder.java` — Clase principal con control de pausas
+  - `PrimeFinderWorker.java` — Hilos trabajadores con sincronización wait/notify
+- **Documentación completa**: Ver archivo [`PARTE_I_PRIMEFINDER.md`](PARTE_I_PRIMEFINDER.md)
+
+**Cómo ejecutar la Parte I:**
+
+```bash
+# Compilar (si Maven está disponible)
+mvn clean compile
+
+# Ejecutar con Maven
+mvn exec:java -Dexec.mainClass="co.eci.primefinder.PrimeFinder"
+
+# O compilar/ejecutar directamente con javac/java
+javac -d target/classes src/main/java/co/eci/primefinder/*.java
+java -cp target/classes co.eci.primefinder.PrimeFinder
+
+# O usar los scripts proporcionados
+.\run-primefinder.bat      # Windows (CMD)
+.\run-primefinder.ps1      # Windows (PowerShell)
+```
+
+**Características de la implementación:**
+- ✅ Sincronización con **monitor compartido** (Object)
+- ✅ Sin **busy-waiting** (usa `wait()` para liberar CPU)
+- ✅ Prevención de **lost wakeups** con `while + notifyAll()`
+- ✅ Pausa periódica cada 5 segundos con estadísticas
+- ✅ Espera ENTER del usuario para reanudar
+- ✅ Contador thread-safe con `AtomicInteger`
+- ✅ 4 hilos trabajadores buscando primos de 1 a 10,000,000
 
 ---
 
